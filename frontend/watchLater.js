@@ -1,13 +1,15 @@
 // 'sample' = placeholder
 //'server' needs a way to return the watch later list for the user, also to remove them.
 // so, like a getWAtchList and removefromWAtchList
+// andddddddddddddddddddddd it done!
 
-const DATA_SOURCE = 'sample';
+const DATA_SOURCE = 'server'; // look how convenient!!!
 
 const sample_URL = '../callAPI.php?format=json&limit=8';
-const watchList_URL = '../getWatchList.php';
+const watchList_URL = 'getWatchlist.php';
 const remove_URL = '../removeFromWatchList.php';
 const sign_in_URL = '../signIn.php';
+
 
 //fade-out time
 const FADE_MS = 200;
