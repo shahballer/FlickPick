@@ -38,10 +38,9 @@
 
   <!-- buttons at the bottom -->
   <div class="action-buttons">
-    <button id="pass-btn" class="action-btn btn-pass" aria-label="Pass">X</button>
-    <button class="action-btn btn-shuffle" aria-label="Random pick">&#8635;</button>
+
     <button id="watchlater-btn" class="action-btn btn-watchlater" aria-label="Watch later">&#9733;</button>
-    <button id="like-btn" class="action-btn btn-like" aria-label="Like" aria-pressed="false">&#10084;</button>
+    
   </div>
 
   <!-- Watchlist notification -->

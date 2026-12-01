@@ -70,7 +70,6 @@ async function saveMovieToWatchlist(movieId) {
 
 //ids of movies user swiped already, liked. Genre id of preferred genres
 const seenIds = new Set();
-const favoriteIds = new Set();
 let preferredGenres = new Set();
 
 //Swipe states, holding card? swiping? pointer position, and card drag distance
@@ -90,7 +89,6 @@ const statusMessageEl = document.getElementById('status-message');
 
 const stampSaveElement = document.getElementById('stamp-save');
 const stampPassElement = document.getElementById('stamp-pass');
-const likeBtn = document.getElementById('like-btn');
 const modalElement = document.getElementById('preference-modal');
 
 //movies shown
@@ -403,26 +401,8 @@ document.addEventListener('keydown', function (event) {
     }
 });
 
-// FAVS (heart): mark movie w/o moving on
-function updateFavoriteButton(movie) {
-    const isFavorite = favoriteIds.has(movie.id);
-    likeBtn.classList.toggle('active', isFavorite);
-    likeBtn.setAttribute('aria-pressed', String(isFavorite));
-}
 
-likeBtn.addEventListener('click', function () {
-    if (cardElement.hidden || movies.length === 0) return;
 
-    const movie = movies[currentIndex];
-
-    if (favoriteIds.has(movie.id)) {
-        favoriteIds.delete(movie.id);
-    } else {
-        favoriteIds.add(movie.id); // FOR LATER save favorites to DB
-    }
-
-    updateFavoriteButton(movie);
-});
 
 //prefrences menu for after they swipped through everything
 function openPreferencesMenu() {

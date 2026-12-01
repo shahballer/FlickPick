@@ -255,13 +255,6 @@ body {
   transform: rotate(12deg);
 }
 
-/*fav heart */
-#like-btn[aria-pressed="true"] {
-  outline: 3px solid #e57373;
-  outline-offset: 2px;
-  color: #c62828;               /* the heart turns red once liked, isnt that nice */
-  background-color: #ffebee;    /* soft pink fill */
-}
 
 .modal {
   position: fixed;
