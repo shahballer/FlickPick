@@ -371,9 +371,7 @@ cardElement.addEventListener('pointercancel', onPointerCancel);
 // buttons and the keyboard
 
 // skip btn (X and L arrow)
-document.getElementById('pass-btn').addEventListener('click', function () {
-    swipeCard('left');
-});
+
 
 document.getElementById('swipe-left-btn').addEventListener('click', function () {
     swipeCard('left');
