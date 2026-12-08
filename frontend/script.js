@@ -7,6 +7,9 @@ const WATCHLIST_URL = '../saveToWatchlist.php';
 
 const SEEN_URL = '../saveToSeen.php';
 
+// true if user is signed in, false for guests (index.php sets data-logged-in on the body)
+const isLoggedIn = document.body.dataset.loggedIn === 'true';
+
 
 //drag 100 px to count as swipe
 const Swipe_Threshold = 100;
@@ -58,7 +61,9 @@ async function saveMovieToWatchlist(movieId) {
 
         // Check whether PHP successfully saved the movie
         if (!response.ok || !result.success) {
-            throw new Error(result.message || 'Unable to save movie.');
+            const saveError = new Error(result.message || 'Unable to save movie.');
+            saveError.status = response.status; // so swipeCard can tell a 401 (not logged in) apart
+            throw saveError;
         }
 
         return result.message;
@@ -317,9 +322,6 @@ function renderCard() {
         posterElement.hidden = true;
         placeholderElement.hidden = false;
     }
-
-    //show if favorited
-    updateFavoriteButton(movie);
 }
 
 //next movie
@@ -354,8 +356,16 @@ async function swipeCard(direction) {
         return;
     }
 
-    isAnimating = true;
     const movie = movies[currentIndex];
+
+    // GUEST swiped right: they can't save, so ask them to sign in and keep the card
+    if (direction === 'right' && !isLoggedIn) {
+        snapBack();
+        openSignInPrompt();
+        return;
+    }
+
+    isAnimating = true;
 
     // SAVE movie to database if user swipes right
     if (direction === 'right') {
@@ -373,6 +383,15 @@ async function swipeCard(direction) {
 
         } catch (error) {
             console.error('Watchlist error:', error);
+
+            // session ended while swiping (PHP sent 401 "not logged in"), ask to sign in again
+            if (error.status === 401) {
+                isAnimating = false;
+                snapBack();
+                openSignInPrompt();
+                return;
+            }
+
             showMessage(error.message || 'Unable to save movie.');
 
             isAnimating = false;
@@ -381,16 +400,19 @@ async function swipeCard(direction) {
         }
     }
 
-    // SAVE movie to the seen database (both directions)
-    try {
-        await saveMovieToSeen(movie.id);
+    // SAVE movie to the seen database (both directions), only for signed in users.
+    // guests have no account to save to, so skip this or every left swipe would fail
+    if (isLoggedIn) {
+        try {
+            await saveMovieToSeen(movie.id);
 
-    } catch (error) {
-        console.error('Seen list error:', error);
+        } catch (error) {
+            console.error('Seen list error:', error);
 
-        isAnimating = false;
-        snapBack();
-        return;
+            isAnimating = false;
+            snapBack();
+            return;
+        }
     }
 
     // User swiped left
@@ -510,7 +532,14 @@ document.getElementById('swipe-right-btn').addEventListener('click', function ()
 
 //keyboard (L arrow to pass/skip/ignore, R arrow to like/save)
 document.addEventListener('keydown', function (event) {
-    if (!modalElement.hidden) return;
+    // Escape closes the sign in pop up
+    if (event.key === 'Escape' && !signInModal.hidden) {
+        closeSignInPrompt();
+        return;
+    }
+
+    // no swiping while a pop up is open
+    if (!modalElement.hidden || !signInModal.hidden) return;
 
     if (event.key === 'ArrowLeft') {
         swipeCard('left');
@@ -545,9 +574,35 @@ document.getElementById('preference-continue-btn').addEventListener('click', fun
     loadMovies();
 });
 
+// SIGN IN pop up for guests
+const signInModal = document.getElementById('signin-modal');
+
+function openSignInPrompt() {
+    signInModal.hidden = false;
+    // move keyboard focus into the pop up (accessibility)
+    signInModal.querySelector('a').focus();
+}
+
+function closeSignInPrompt() {
+    signInModal.hidden = true;
+}
+
+// "Keep browsing" closes it
+document.getElementById('signin-dismiss-btn').addEventListener('click', closeSignInPrompt);
+
+// clicking the dark background (outside the white box) also closes it
+signInModal.addEventListener('click', function (event) {
+    if (event.target === signInModal) {
+        closeSignInPrompt();
+    }
+});
+
 // Initial load
 async function initializeFlickPick() {
-    await loadSeenMovies();
+    // guests have no seen list, so only load it for signed in users
+    if (isLoggedIn) {
+        await loadSeenMovies();
+    }
     await loadMovies();
 }
 

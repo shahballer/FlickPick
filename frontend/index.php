@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
+<!-- data-logged-in tells script.js if a user is signed in ("true") or a guest ("false") -->
+<body data-logged-in="<?= isset($_SESSION['user_id']) ? 'true' : 'false' ?>">
   <?php include dirname( __DIR__) . '/partials/nav.php'; ?>
 
   <!-- Swipe Area??? -->
@@ -67,6 +68,21 @@
      
       <button id="preference-continue-btn" type="button">Continue</button>
 
+    </div>
+  </div>
+
+  <!-- sign in pop up, shows when a guest swipes right -->
+  <div id="signin-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="signin-title" hidden>
+    <div class="modal-content signin-prompt">
+      <h2 id="signin-title">Sign in to save movies</h2>
+      <p>Sign in or create a free account to keep movies in your Watch Later list.</p>
+
+      <div class="signin-actions">
+        <a class="signin-link signin-link-primary" href="../signIn.php">Sign in</a>
+        <a class="signin-link" href="../register.php">Create account</a>
+      </div>
+
+      <button id="signin-dismiss-btn" class="signin-dismiss" type="button">Keep browsing</button>
     </div>
   </div>
 
