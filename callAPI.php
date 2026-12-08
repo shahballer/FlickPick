@@ -217,11 +217,36 @@ function normalizeMovieResults(array $data, int $limit): array
 
 // The current public endpoint remains trending by default for backwards compatibility.
 // Later, request parameters can be validated here and passed into fetchMovies().
+//read genres picked in pop up 
+$genresparam = filter_input(INPUT_GET, 'genres') ?? '';
+
+//keep only real positive whole nums, ignore anything else
+$genreIDs = [];
+foreach (explode(',', $genresparam) as $piece) {
+    $id = filter_var(trim($piece), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    if ($id !== false) {
+        $genreIDs[] = $id;
+    }
+}
+
 $requestedLimit = filter_input(INPUT_GET, 'limit', FILTER_VALIDATE_INT);
-$movies = fetchMovies([
-    'source' => 'trending',
-    'limit' => $requestedLimit === false ? null : $requestedLimit,
-]);
+$limit = $requestedLimit === false ? null : $requestedLimit;
+
+if ($genreIDs !== []) {
+    //genres picked, so tmdb discover. "|" = or
+    $movies = fetchMovies([
+        'source' => 'discover',
+        'genres' => implode('|', $genreIDs),
+        'limit' => $limit,
+    ]);
+} else {
+    //no genres picked, so back to trending
+    $movies = fetchMovies([
+        'source' => 'trending',
+        'limit' => $limit,
+    ]);
+}
+
 
 // Return the queue format expected by the frontend, independent of the selected TMDB source.
 header('Content-Type: application/json; charset=utf-8');

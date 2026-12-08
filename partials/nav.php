@@ -20,11 +20,9 @@ $currentPage = basename($_SERVER['SCRIPT_NAME']);
         <?php if ($isLoggedIn): ?>
             <a href="<?= $base ?>/logout.php">Logout</a>
         <?php else: ?>
-            <a href="<?= $base ?>/signIn.php"<?= $currentPage === 'signIn.php' ? 'aria-current="page"' : '' ?>>Login</a>
+            <a href="<?= $base ?>/signIn.php"<?= $currentPage === 'signIn.php' ? ' aria-current="page"' : '' ?>>Login</a>
         <?php endif; ?>
-        <a href="#">Random</a>
-        <a href="<?= $base ?>/frontend/watchLater.php"<?= $currentPage === 'watchLater.php' ? 'aria-current="page"' : '' ?>>Watch Later</a>
-        <a href="#"> Profile</a>
+            <a href="<?= $base ?>/frontend/watchLater.php"<?= $currentPage === 'watchLater.php' ? ' aria-current="page"' : '' ?>>Watch Later</a>
     </nav>
     <div class="nav-right">
         <?php if ($isLoggedIn): ?>

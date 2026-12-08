@@ -161,22 +161,9 @@ a.logo {
   transform: translateY(-1px);
 }
 
-/* Pass X is cool red */
-.btn-pass {
-  color: #c0453f;
-}
-
-.btn-shuffle {
-  color: #3b6ea5; /* blue */
-}
-
 /* Watch later -- minor accent */
 .btn-watchlater {
   color: #9b8cc2; /* purple */
-}
-
-.btn-like {
-  color: #3b6ea5; /* blue */
 }
 
 /*poster img once loaded */
@@ -271,13 +258,6 @@ body {
   transform: rotate(12deg);
 }
 
-/*fav heart */
-#like-btn[aria-pressed="true"] {
-  outline: 3px solid #e57373;
-  outline-offset: 2px;
-  color: #c62828;               /* the heart turns red once liked, isnt that nice */
-  background-color: #ffebee;    /* soft pink fill */
-}
 
 .modal {
   position: fixed;
@@ -334,4 +314,116 @@ body {
 
 .seen-badge[hidden] {
     display: none !important;
+}
+
+/* sign in pop up for guests (shows on swipe right) */
+.signin-prompt {
+  text-align: center;
+}
+
+.signin-prompt h2 {
+  margin-top: 0;
+  color: #3b6ea5;
+}
+
+.signin-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.signin-link {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid #d5dbe3;
+  border-radius: 8px;
+  background-color: #f7f6f2; /* off-white like the other buttons */
+  color: #3b6ea5;
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.signin-link-primary {
+  background-color: #3b6ea5;
+  border-color: #3b6ea5;
+  color: #fff;
+}
+
+.signin-link:hover {
+  filter: brightness(0.95);
+}
+
+.signin-link:focus-visible,
+.signin-dismiss:focus-visible {
+  outline: 3px solid #3b6ea5;
+  outline-offset: 2px;
+}
+
+.signin-dismiss {
+  background: none;
+  color: #666;
+  text-decoration: underline;
+}
+
+/* landing page */
+.landing {
+  display: flex;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+.hero {
+  text-align: center;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 3.2em;
+  color: #3b6ea5;
+}
+
+.tagline {
+  margin: 8px 0 28px;
+  font-size: 1.2em;
+  color: #666;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid #d5dbe3;
+  border-radius: 8px;
+  background-color: #f7f6f2;
+  color: #3b6ea5;
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero-btn-primary {
+  background-color: #3b6ea5;
+  border-color: #3b6ea5;
+  color: #fff;
+}
+
+.hero-btn:hover {
+  filter: brightness(0.95);
+}
+
+.hero-btn:focus-visible {
+  outline: 3px solid #3b6ea5;
+  outline-offset: 2px;
+}
+
+/* smaller title on phones */
+@media (max-width: 600px) {
+  .landing { padding-top: 40px; }
+  .wordmark { font-size: 2.4em; }
 }

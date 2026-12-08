@@ -5,8 +5,9 @@ elems start w/ wl
 #3b7ea5 for blue and white */
 
 
-wl-page {
-    max-width: 1100 px;
+/* the dot was missing, so this never applied. Now it pads under the nav */
+.wl-page {
+    max-width: 1100px;
     margin: 0 auto;
     padding: 28px 20px 60px;
 }
@@ -46,7 +47,7 @@ wl-page {
 
 .wl-status {
     min-height: 1.4em;
-    margin: 0 0 120px;
+    margin: 0 0 16px;
     color: #b3261e;
     font-size: 0.9em;
 }
@@ -73,10 +74,10 @@ wl-page {
     border-radius: 8px;
     cursor: pointer;
 }
-.wl-btn hover {
+.wl-btn:hover {
     background:  #e8f0f9;
 }
-.wl-btn :disabled {
+.wl-btn:disabled {
     opacity: 0.6;
     cursor: wait;
 }
@@ -85,10 +86,10 @@ wl-page {
     background: #3b6ea5;
     border-color: #3b6ea5;
 }
-.wl-btn-primary :hover {
+.wl-btn-primary:hover {
     background: #2d5686;
 }
-.wl-btn :focus-visible {
+.wl-btn:focus-visible {
     outline: 3px solid #3b6ea5;
     outline-offset: 2px;
 }
@@ -98,7 +99,7 @@ wl-page {
 .wl-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16 px;
+    gap: 16px;
 }
 
 .wl-card {
@@ -139,7 +140,7 @@ wl-page {
     overflow-wrap: anywhere; /*long titles wrap */
 }
 
-wl-meta {
+.wl-meta {
     margin: 0 0 10px;
     color: #666;
     font-size: 0.85em;
