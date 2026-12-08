@@ -131,7 +131,7 @@ async function saveMovieToSeen(movieId) {
 
 //ids of movies user swiped already, liked. Genre id of preferred genres
 const seenIds = new Set();
-let preferredGenres = new Set();
+let preferredGenres = [];
 
 // Load previously seen movie IDs from the database
 async function loadSeenMovies() {
